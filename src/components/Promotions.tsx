@@ -122,7 +122,15 @@ export const Promotions = () => {
         </div>
 
         {/* Promotions Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div
+          className={`grid grid-cols-1 gap-8 mx-auto ${
+            promotions.length === 1
+              ? 'max-w-xl'
+              : promotions.length === 2
+                ? 'md:grid-cols-2 max-w-5xl'
+                : 'md:grid-cols-2 lg:grid-cols-3 max-w-7xl'
+          }`}
+        >
           {promotions.map((promo, index) => {
             const Icon = iconMap[promo.icon || 'Sparkles'] || Sparkles;
             const colors = colorMap[promo.color || 'rose-gold'] || colorMap['rose-gold'];
